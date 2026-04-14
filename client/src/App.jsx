@@ -1,0 +1,29 @@
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { useAuth } from './context/AuthContext';
+import LoginPage from './pages/LoginPage';
+import SignupPage from './pages/SignupPage';
+import HomePage from './pages/HomePage';
+
+function App() {
+  const { user } = useAuth();
+
+  return (
+    <Routes>
+      <Route
+        path="/"
+        element={user ? <HomePage /> : <Navigate to="/login" />}
+      />
+      <Route
+        path="/login"
+        element={user ? <Navigate to="/" /> : <LoginPage />}
+      />
+      <Route
+        path="/signup"
+        element={user ? <Navigate to="/" /> : <SignupPage />}
+      />
+      <Route path="*" element={<Navigate to="/" />} />
+    </Routes>
+  );
+}
+
+export default App;
